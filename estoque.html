@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PDV - Controle de Estoque</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/estoque.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <!-- Cabeçalho com logo e nome da loja -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-placeholder">
+                    <i class="fas fa-store"></i>
+                    <span>LOJA PDV</span>
+                </div>
+            </div>
+            <div class="store-name">
+                CONTROLE DE ESTOQUE
+            </div>
+            <div class="store-info">
+                <span id="currentDate"></span>
+                <span id="currentTime"></span>
+            </div>
+        </header>
+
+        <!-- Área principal do estoque -->
+        <main class="estoque-main">
+            <!-- Abas de navegação -->
+            <div class="estoque-tabs">
+                <button class="tab-btn active" data-tab="cadastrar">
+                    <i class="fas fa-plus-circle"></i> Cadastrar Produto
+                </button>
+                <button class="tab-btn" data-tab="lista">
+                    <i class="fas fa-clipboard-list"></i> Lista de Produtos
+                </button>
+                <button class="tab-btn" data-tab="relatorio">
+                    <i class="fas fa-chart-bar"></i> Relatório
+                </button>
+            </div>
+
+            <!-- Conteúdo das abas -->
+            <div class="tab-content">
+                <!-- Aba 1: Cadastrar Produto -->
+                <div class="tab-pane active" id="cadastrar-tab">
+                    <div class="cadastro-container">
+                        <h2><i class="fas fa-box"></i> CADASTRAR NOVO PRODUTO</h2>
+                        
+                        <div class="cadastro-form">
+                            <!-- Foto do Produto -->
+                            <div class="form-section">
+                                <h3><i class="fas fa-camera"></i> Foto do Produto</h3>
+                                <div class="foto-container">
+                                    <div class="foto-preview" id="fotoPreview">
+                                        <i class="fas fa-image"></i>
+                                        <span>Preview da Imagem</span>
+                                    </div>
+                                    <input type="file" id="fotoProduto" accept="image/*" style="display: none;">
+                                    <button class="btn-foto" id="btnEscolherFoto">
+                                        <i class="fas fa-upload"></i> Escolher Foto
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Informações Básicas -->
+                            <div class="form-section">
+                                <h3><i class="fas fa-info-circle"></i> Informações Básicas</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="produtoCodigo">
+                                            <i class="fas fa-barcode"></i> Código do Produto *
+                                        </label>
+                                        <input type="text" id="produtoCodigo" placeholder="Ex: PAP001, INF002" required>
+                                        <button type="button" class="btn-gerar" id="gerarCodigo">
+                                            <i class="fas fa-sync"></i> Gerar Código
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="produtoNome">
+                                            <i class="fas fa-tag"></i> Nome do Produto *
+                                        </label>
+                                        <input type="text" id="produtoNome" placeholder="Digite o nome do produto" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="produtoCategoria">
+                                            <i class="fas fa-folder"></i> Categoria *
+                                        </label>
+                                        <select id="produtoCategoria" required>
+                                            <option value="">Selecione uma categoria</option>
+                                            <option value="papelaria">Papelaria</option>
+                                            <option value="informatica">Informática</option>
+                                            <option value="escritorio">Escritório</option>
+                                            <option value="eletronicos">Eletrônicos</option>
+                                            <option value="acessorios">Acessórios</option>
+                                            <option value="outros">Outros</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="produtoMarca">
+                                            <i class="fas fa-industry"></i> Marca (Opcional)
+                                        </label>
+                                        <input type="text" id="produtoMarca" placeholder="Ex: Faber-Castell, HP">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Preço e Quantidade -->
+                            <div class="form-section">
+                                <h3><i class="fas fa-dollar-sign"></i> Preço e Quantidade</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="produtoPrecoCompra">
+                                            <i class="fas fa-shopping-cart"></i> Preço de Compra (R$)
+                                        </label>
+                                        <input type="number" id="produtoPrecoCompra" step="0.01" min="0" placeholder="0,00">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="produtoPrecoVenda">
+                                            <i class="fas fa-tags"></i> Preço de Venda (R$) *
+                                        </label>
+                                        <input type="number" id="produtoPrecoVenda" step="0.01" min="0" placeholder="0,00" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="produtoQuantidade">
+                                            <i class="fas fa-boxes"></i> Quantidade em Estoque *
+                                        </label>
+                                        <input type="number" id="produtoQuantidade" min="0" value="0" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="produtoEstoqueMinimo">
+                                            <i class="fas fa-exclamation-triangle"></i> Estoque Mínimo
+                                        </label>
+                                        <input type="number" id="produtoEstoqueMinimo" min="0" value="5" placeholder="5">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Descrição -->
+                            <div class="form-section">
+                                <h3><i class="fas fa-align-left"></i> Descrição</h3>
+                                <div class="form-group">
+                                    <label for="produtoDescricao">
+                                        <i class="fas fa-file-alt"></i> Descrição do Produto
+                                    </label>
+                                    <textarea id="produtoDescricao" rows="4" placeholder="Descreva características, especificações ou observações sobre o produto..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Botões de Ação -->
+                            <div class="form-buttons">
+                                <button class="btn-limpar" id="btnLimpar">
+                                    <i class="fas fa-broom"></i> Limpar Formulário
+                                </button>
+                                <button class="btn-cadastrar" id="btnCadastrar">
+                                    <i class="fas fa-save"></i> Cadastrar Produto
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aba 2: Lista de Produtos -->
+                <div class="tab-pane" id="lista-tab">
+                    <div class="lista-container">
+                        <div class="lista-header">
+                            <h2><i class="fas fa-clipboard-list"></i> PRODUTOS EM ESTOQUE</h2>
+                            
+                            <div class="lista-filtros">
+                                <div class="search-box">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="buscaProduto" placeholder="Buscar por nome, código ou categoria...">
+                                </div>
+                                
+                                <div class="filtros">
+                                    <select id="filtroCategoria">
+                                        <option value="">Todas categorias</option>
+                                        <option value="papelaria">Papelaria</option>
+                                        <option value="informatica">Informática</option>
+                                        <option value="escritorio">Escritório</option>
+                                        <option value="eletronicos">Eletrônicos</option>
+                                    </select>
+                                    
+                                    <select id="filtroStatus">
+                                        <option value="">Todos os status</option>
+                                        <option value="normal">Estoque Normal</option>
+                                        <option value="baixo">Estoque Baixo</option>
+                                        <option value="critico">Estoque Crítico</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lista-estoque" id="listaEstoque">
+                            <!-- Produtos serão carregados aqui -->
+                            <div class="loading">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Carregando produtos...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="lista-resumo">
+                            <div class="resumo-item">
+                                <span class="resumo-label">Total de Produtos:</span>
+                                <span class="resumo-value" id="totalProdutos">0</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span class="resumo-label">Valor Total Estoque:</span>
+                                <span class="resumo-value" id="valorTotalEstoque">R$ 0,00</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span class="resumo-label">Itens com Estoque Baixo:</span>
+                                <span class="resumo-value estoque-baixo" id="estoqueBaixo">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aba 3: Relatório -->
+                <div class="tab-pane" id="relatorio-tab">
+                    <div class="relatorio-container">
+                        <h2><i class="fas fa-chart-bar"></i> RELATÓRIO DE ESTOQUE</h2>
+                        
+                        <div class="relatorio-filtros">
+                            <div class="filtro-periodo">
+                                <label for="periodoRelatorio">Período:</label>
+                                <select id="periodoRelatorio">
+                                    <option value="hoje">Hoje</option>
+                                    <option value="semana">Esta Semana</option>
+                                    <option value="mes" selected>Este Mês</option>
+                                    <option value="trimestre">Últimos 3 Meses</option>
+                                    <option value="ano">Este Ano</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn-gerar-relatorio" id="btnGerarRelatorio">
+                                <i class="fas fa-chart-line"></i> Gerar Relatório
+                            </button>
+                            
+                            <button class="btn-exportar" id="btnExportar">
+                                <i class="fas fa-file-export"></i> Exportar
+                            </button>
+                        </div>
+
+                        <div class="relatorio-conteudo">
+                            <div class="relatorio-card">
+                                <h3><i class="fas fa-chart-pie"></i> Distribuição por Categoria</h3>
+                                <div class="chart-container">
+                                    <canvas id="categoriaChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="relatorio-card">
+                                <h3><i class="fas fa-exclamation-triangle"></i> Alertas de Estoque</h3>
+                                <div class="alertas-container" id="alertasContainer">
+                                    <!-- Alertas serão carregados aqui -->
+                                </div>
+                            </div>
+                            
+                            <div class="relatorio-card full-width">
+                                <h3><i class="fas fa-history"></i> Últimas Movimentações</h3>
+                                <div class="movimentacoes-container" id="movimentacoesContainer">
+                                    <!-- Movimentações serão carregadas aqui -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Menu inferior -->
+        <footer class="footer">
+            <nav class="bottom-nav">
+                <a href="index.html" class="nav-item" id="homeBtn">
+                    <i class="fas fa-home"></i>
+                    <span>HOME</span>
+                </a>
+                <a href="vendas.html" class="nav-item" id="salesBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>VENDAS</span>
+                </a>
+                <a href="estoque.html" class="nav-item active" id="ordersBtn">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>ESTOQUE</span>
+                </a>
+                <a href="#" class="nav-item" id="userBtn">
+                    <i class="fas fa-user"></i>
+                    <span>OPERADOR</span>
+                </a>
+            </nav>
+        </footer>
+
+        <!-- Modal para editar produto -->
+        <div class="modal" id="editarModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-edit"></i> EDITAR PRODUTO</h2>
+                    <button class="close-modal" id="closeEditarModal">&times;</button>
+                </div>
+                <div class="modal-body" id="editarModalBody">
+                    <!-- Conteúdo será preenchido dinamicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para ver produto -->
+        <div class="modal" id="visualizarModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-eye"></i> DETALHES DO PRODUTO</h2>
+                    <button class="close-modal" id="closeVisualizarModal">&times;</button>
+                </div>
+                <div class="modal-body" id="visualizarModalBody">
+                    <!-- Conteúdo será preenchido dinamicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Notificação -->
+        <div class="notification" id="notification">
+            <div class="notification-content">
+                <span id="notificationText"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/estoque.js"></script>
+    <script src="js/shared.js"></script>
+</body>
+</html>

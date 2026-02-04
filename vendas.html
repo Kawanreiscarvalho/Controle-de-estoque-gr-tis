@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PDV - Relatório de Vendas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/vendas.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <!-- Cabeçalho com logo e nome da loja -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-placeholder">
+                    <i class="fas fa-store"></i>
+                    <span>LOJA PDV</span>
+                </div>
+            </div>
+            <div class="store-name">
+                RELATÓRIO DE VENDAS
+            </div>
+            <div class="store-info">
+                <span id="currentDate"></span>
+                <span id="currentTime"></span>
+            </div>
+        </header>
+
+        <!-- Área principal de relatórios -->
+        <main class="vendas-main">
+            <!-- Filtros e controles -->
+            <div class="vendas-filtros">
+                <div class="filtro-periodo">
+                    <div class="filtro-group">
+                        <label for="periodoVendas"><i class="fas fa-calendar-alt"></i> Período:</label>
+                        <select id="periodoVendas">
+                            <option value="hoje">Hoje</option>
+                            <option value="ontem">Ontem</option>
+                            <option value="semana">Esta Semana</option>
+                            <option value="mes" selected>Este Mês</option>
+                            <option value="ultimo_mes">Último Mês</option>
+                            <option value="trimestre">Últimos 3 Meses</option>
+                            <option value="semestre">Últimos 6 Meses</option>
+                            <option value="ano">Este Ano</option>
+                            <option value="todos">Todo Período</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filtro-group">
+                        <label for="dataInicio"><i class="fas fa-calendar-day"></i> Data Início:</label>
+                        <input type="date" id="dataInicio">
+                    </div>
+                    
+                    <div class="filtro-group">
+                        <label for="dataFim"><i class="fas fa-calendar-day"></i> Data Fim:</label>
+                        <input type="date" id="dataFim">
+                    </div>
+                    
+                    <div class="filtro-group">
+                        <label for="operadorFiltro"><i class="fas fa-user"></i> Operador:</label>
+                        <select id="operadorFiltro">
+                            <option value="todos">Todos os Operadores</option>
+                            <option value="Operador">Operador</option>
+                            <option value="Administrador">Administrador</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filtro-botoes">
+                    <button class="btn-filtrar" id="btnFiltrar">
+                        <i class="fas fa-filter"></i> Aplicar Filtros
+                    </button>
+                    <button class="btn-exportar" id="btnExportarVendas">
+                        <i class="fas fa-file-export"></i> Exportar Relatório
+                    </button>
+                    <button class="btn-atualizar" id="btnAtualizar">
+                        <i class="fas fa-sync-alt"></i> Atualizar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cards de resumo -->
+            <div class="resumo-cards">
+                <div class="resumo-card total-vendas">
+                    <div class="resumo-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="resumo-content">
+                        <h3>Total de Vendas</h3>
+                        <div class="resumo-valor" id="totalVendas">0</div>
+                        <div class="resumo-detalhe">Transações realizadas</div>
+                    </div>
+                </div>
+                
+                <div class="resumo-card valor-vendas">
+                    <div class="resumo-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="resumo-content">
+                        <h3>Valor Total</h3>
+                        <div class="resumo-valor" id="valorTotalVendas">R$ 0,00</div>
+                        <div class="resumo-detalhe">Em vendas realizadas</div>
+                    </div>
+                </div>
+                
+                <div class="resumo-card ticket-medio">
+                    <div class="resumo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="resumo-content">
+                        <h3>Ticket Médio</h3>
+                        <div class="resumo-valor" id="ticketMedio">R$ 0,00</div>
+                        <div class="resumo-detalhe">Por venda</div>
+                    </div>
+                </div>
+                
+                <div class="resumo-card produtos-vendidos">
+                    <div class="resumo-icon">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="resumo-content">
+                        <h3>Produtos Vendidos</h3>
+                        <div class="resumo-valor" id="produtosVendidos">0</div>
+                        <div class="resumo-detalhe">Unidades vendidas</div>
+                    </div>
+                </div>
+                
+                <div class="resumo-card lucro-total">
+                    <div class="resumo-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <div class="resumo-content">
+                        <h3>Lucro Total</h3>
+                        <div class="resumo-valor" id="lucroTotal">R$ 0,00</div>
+                        <div class="resumo-detalhe">Lucro líquido estimado</div>
+                    </div>
+                </div>
+                
+                <div class="resumo-card rendimento-mensal">
+                    <div class="resumo-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="resumo-content">
+                        <h3>Rendimento Mensal</h3>
+                        <div class="resumo-valor" id="rendimentoMensal">R$ 0,00</div>
+                        <div class="resumo-detalhe">Média por mês</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos e análises -->
+            <div class="graficos-container">
+                <!-- Gráfico de pizza - Produtos mais vendidos por categoria -->
+                <div class="grafico-card">
+                    <div class="grafico-header">
+                        <h3><i class="fas fa-chart-pie"></i> Produtos mais Vendidos (Categoria)</h3>
+                        <select id="tipoGraficoPizza">
+                            <option value="quantidade">Por Quantidade</option>
+                            <option value="valor">Por Valor</option>
+                        </select>
+                    </div>
+                    <div class="grafico-body">
+                        <canvas id="graficoPizza"></canvas>
+                    </div>
+                    <div class="grafico-legenda" id="legendaPizza"></div>
+                </div>
+                
+                <!-- Gráfico de barras - Vendas por dia/semana/mês -->
+                <div class="grafico-card">
+                    <div class="grafico-header">
+                        <h3><i class="fas fa-chart-bar"></i> Evolução das Vendas</h3>
+                        <select id="tipoGraficoBarras">
+                            <option value="diario">Por Dia</option>
+                            <option value="semanal">Por Semana</option>
+                            <option value="mensal">Por Mês</option>
+                        </select>
+                    </div>
+                    <div class="grafico-body">
+                        <canvas id="graficoBarras"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Análise de métodos de pagamento -->
+                <div class="grafico-card">
+                    <div class="grafico-header">
+                        <h3><i class="fas fa-credit-card"></i> Métodos de Pagamento</h3>
+                    </div>
+                    <div class="grafico-body">
+                        <canvas id="graficoPagamentos"></canvas>
+                    </div>
+                    <div class="grafico-legenda" id="legendaPagamentos"></div>
+                </div>
+                
+                <!-- Gráfico de linha - Lucro ao longo do tempo -->
+                <div class="grafico-card">
+                    <div class="grafico-header">
+                        <h3><i class="fas fa-chart-line"></i> Lucro ao Longo do Tempo</h3>
+                    </div>
+                    <div class="grafico-body">
+                        <canvas id="graficoLucro"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabela detalhada de vendas -->
+            <div class="tabela-vendas-container">
+                <div class="tabela-header">
+                    <h3><i class="fas fa-list"></i> Histórico de Vendas</h3>
+                    <div class="tabela-controles">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="buscaVendas" placeholder="Buscar venda ou produto...">
+                        </div>
+                        <select id="ordenarVendas">
+                            <option value="data_desc">Mais Recentes</option>
+                            <option value="data_asc">Mais Antigas</option>
+                            <option value="valor_desc">Maior Valor</option>
+                            <option value="valor_asc">Menor Valor</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="tabela-wrapper">
+                    <table class="tabela-vendas">
+                        <thead>
+                            <tr>
+                                <th>Nº Venda</th>
+                                <th>Data/Hora</th>
+                                <th>Itens</th>
+                                <th>Valor Total</th>
+                                <th>Desconto</th>
+                                <th>Pagamento</th>
+                                <th>Operador</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaVendasBody">
+                            <!-- Vendas serão carregadas aqui -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="tabela-footer">
+                    <div class="paginacao">
+                        <button class="btn-pagina" id="paginaAnterior">
+                            <i class="fas fa-chevron-left"></i> Anterior
+                        </button>
+                        <span class="pagina-info" id="infoPagina">Página 1 de 1</span>
+                        <button class="btn-pagina" id="paginaProxima">
+                            Próxima <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="tabela-resumo">
+                        <span>Mostrando <span id="vendasMostradas">0</span> de <span id="totalVendasTabela">0</span> vendas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detalhes da venda selecionada (modal inline) -->
+            <div class="detalhes-venda-container" id="detalhesVendaContainer" style="display: none;">
+                <div class="detalhes-header">
+                    <h3><i class="fas fa-file-invoice"></i> Detalhes da Venda #<span id="detalhesNumeroVenda">0</span></h3>
+                    <button class="btn-fechar-detalhes" id="btnFecharDetalhes">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="detalhes-body" id="detalhesVendaBody">
+                    <!-- Detalhes serão carregados aqui -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Menu inferior -->
+        <footer class="footer">
+            <nav class="bottom-nav">
+                <a href="index.html" class="nav-item" id="homeBtn">
+                    <i class="fas fa-home"></i>
+                    <span>HOME</span>
+                </a>
+                <a href="vendas.html" class="nav-item active" id="salesBtn">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>VENDAS</span>
+                </a>
+                <a href="estoque.html" class="nav-item" id="ordersBtn">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>ESTOQUE</span>
+                </a>
+                <a href="#" class="nav-item" id="userBtn">
+                    <i class="fas fa-user"></i>
+                    <span>OPERADOR</span>
+                </a>
+            </nav>
+        </footer>
+
+        <!-- Modal para exportação -->
+        <div class="modal" id="modalExportar">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-file-export"></i> Exportar Relatório</h2>
+                    <button class="close-modal" id="closeModalExportar">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="formatoExportar">Formato de Exportação:</label>
+                        <select id="formatoExportar">
+                            <option value="json">JSON (Dados completos)</option>
+                            <option value="csv">CSV (Para Excel)</option>
+                            <option value="pdf">PDF (Relatório impresso)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="periodoExportar">Período a Exportar:</label>
+                        <select id="periodoExportar">
+                            <option value="filtro_atual">Período do filtro atual</option>
+                            <option value="todos">Todo o histórico</option>
+                            <option value="personalizado">Período personalizado</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="camposPersonalizados" style="display: none;">
+                        <label>Período Personalizado:</label>
+                        <div class="data-inputs">
+                            <input type="date" id="exportDataInicio" placeholder="Data início">
+                            <input type="date" id="exportDataFim" placeholder="Data fim">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Incluir no relatório:</label>
+                        <div class="checkboxes">
+                            <label>
+                                <input type="checkbox" id="incluirVendas" checked> Lista de vendas
+                            </label>
+                            <label>
+                                <input type="checkbox" id="incluirProdutos" checked> Produtos vendidos
+                            </label>
+                            <label>
+                                <input type="checkbox" id="incluirGraficos" checked> Gráficos e estatísticas
+                            </label>
+                            <label>
+                                <input type="checkbox" id="incluirResumo" checked> Resumo financeiro
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-buttons">
+                        <button class="btn-cancel" id="cancelarExportar">
+                            Cancelar
+                        </button>
+                        <button class="btn-confirm" id="confirmarExportar">
+                            <i class="fas fa-download"></i> Exportar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notificação -->
+        <div class="notification" id="notification">
+            <div class="notification-content">
+                <span id="notificationText"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/vendas.js"></script>
+    <script src="js/shared.js"></script>
+</body>
+</html>
